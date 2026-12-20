@@ -1,0 +1,55 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=HIDClass
+ClassGuid={745a17a0-74d3-11d0-b6fe-00a0c90f57da}
+Provider=%Provider%
+CatalogFile=j813vhf.cat
+DriverVer=11/27/2026,0.1.0.12
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Models,NTarm64.10.0...26100
+
+[Models.NTarm64.10.0...26100]
+%Device%=VhfChild,HID_DEVICE_SYSTEM_VHF
+
+; WinPE has the Microsoft shim binary and service. Associate the service
+; with the VHF child directly so no staged inbox Include section is needed.
+[VhfChild.NT]
+CopyFiles=ShimFiles
+
+[DestinationDirs]
+ShimFiles=12
+
+[ShimFiles]
+; COPYFLG_NO_OVERWRITE preserves the identical inbox shim on this image.
+mshidkmdf.sys,,,0x00000010
+
+[SourceDisksNames]
+1=%Package%
+
+[SourceDisksFiles]
+mshidkmdf.sys=1
+
+[VhfChild.NT.HW]
+AddReg=ResetNotification
+
+[ResetNotification]
+HKR,,DeviceResetNotificationEnabled,0x00010001,1
+
+[VhfChild.NT.Services]
+; Associate the function driver and preserve existing service settings.
+AddService=mshidkmdf,0x000001fa,ShimService
+
+[ShimService]
+DisplayName=%ShimName%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\mshidkmdf.sys
+
+[Strings]
+Provider="TriForge"
+Device="Windows PE Virtual HID child"
+Package="TriForge J813 WinPE HID compatibility"
+ShimName="Pass-through HID to KMDF Filter Driver"

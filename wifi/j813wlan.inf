@@ -1,0 +1,72 @@
+[Version]
+Signature="$WINDOWS NT$"
+Class=Net
+ClassGuid={4d36e972-e325-11ce-bfc1-08002be10318}
+Provider=%Provider%
+CatalogFile=j813wlan.cat
+DriverVer=12/20/2026,0.2.3.11
+PnpLockdown=1
+
+[Manufacturer]
+%Provider%=Models,NTarm64.10.0...26100
+
+[Models.NTarm64.10.0...26100]
+%Device%=N1,PCI\VEN_106B&DEV_1902&SUBSYS_4E16106B
+
+[N1.NT]
+CopyFiles=DriverFiles
+Characteristics=0x84
+BusType=5
+*IfType=71
+*MediaType=16
+*PhysicalMediaType=9
+*IfConnectorPresent=1
+*ConnectionType=1
+*DirectionType=0
+*AccessType=2
+*HardwareLoopback=0
+NumberOfNetworkInterfaces=1
+AddReg=Interfaces
+
+[Interfaces]
+HKR,Ndi,Service,0,"j813wlan"
+HKR,Ndi,CoServices,0x00010000,"j813wlan"
+; Match the Glass Wi-Fi INF: TCP/IP binds to the ndis5 upper range.  With the
+; previous "ndis6" upper range NetAdapterCx created WLAN 2 but no protocol
+; bindings, so there was no IPv4 interface and no DHCP even after association.
+HKR,Ndi\Interfaces,UpperRange,0,"ndis5"
+HKR,Ndi\Interfaces,LowerRange,0,"wlan,ethernet"
+
+[DriverFiles]
+j813wlan.sys
+
+[DestinationDirs]
+DriverFiles=13
+
+[SourceDisksNames]
+1=%Package%
+
+[SourceDisksFiles]
+j813wlan.sys=1
+
+[N1.NT.Services]
+AddService=j813wlan,0x00000002,N1Service
+
+[N1Service]
+DisplayName=%Device%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%13%\j813wlan.sys
+LoadOrderGroup=NDIS
+
+[N1.NT.Wdf]
+KmdfService=j813wlan,N1Wdf
+
+[N1Wdf]
+KmdfLibraryVersion=1.33
+
+[Strings]
+Provider="TriForge"
+Device="Apple N1 Wireless (J813)"
+Package="TriForge J813 WiFiCx driver"

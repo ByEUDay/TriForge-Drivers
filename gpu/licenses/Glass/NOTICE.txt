@@ -1,0 +1,15 @@
+AppleAgxWddm J813 G17G firmware probe
+Upstream tree: https://github.com/aurora-silicon/Glass/tree/ff06689423e70e3738c7b5f1db075272bbf3be39
+Sources and installation template: drivers/AppleAgxWddm (build-macos.sh, AppleAgxWddmG17Probe.inx).
+The ARM64 kernel build uses that revision's AGX, Display, DCP, DART and RTKit components.
+The INF uses the architecture substitution arm64 and version 0.1.876.0 from the probe template.
+TriForge added its Windows test signature and catalog to this build.
+
+Copyright (c) 2026 Aurora Silicon
+Copyright Aurora Silicon Contributors
+Copyright 2021 Alyssa Rosenzweig
+Copyright The Asahi Linux Contributors
+
+The Glass and Asahi source contributions included here are distributed under the MIT license.
+MIT.txt reproduces the upstream copyright and permission notice. Glass-LICENSE.txt and
+Glass-LICENSES.md reproduce the upstream repository's component and provenance notices.

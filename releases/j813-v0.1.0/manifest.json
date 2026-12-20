@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "tag": "j813-v0.1.0",
+  "board": "J813",
+  "soc": "T8142",
+  "architecture": "arm64",
+  "os": "Windows 11",
+  "minimum_build": 26100,
+  "test_signed": true,
+  "requires_platform_handoff": true,
+  "packages": {
+    "Input": {
+      "asset": "TriForge-J813-Input-arm64.zip",
+      "url": "https://github.com/ByEUDay/TriForge-Drivers/releases/download/j813-v0.1.0/TriForge-J813-Input-arm64.zip",
+      "sha256": "3c35d13f62656bdeb9faa4cc998461eda7ffedfb7a2555f1e1e1d9f5b04a7b03",
+      "bytes": 36863,
+      "inf": "Input/driver/j813mtp.inf",
+      "version": "0.1.0.14",
+      "hardware_ids": [
+        "ACPI\\SLNT0002"
+      ],
+      "requirements": "Built-in keyboard and relative pointer. Requires VHF and local J813 touch firmware. No precision gestures.",
+      "optional": false,
+      "certificates": {
+        "Input/test-root.cer": "3f5611c0f3a6fcef4ff9f67588305708ce83b5f57a7497b40136eeaec5cb9cac"
+      }
+    },
+    "WiFi": {
+      "asset": "TriForge-J813-WiFi-arm64.zip",
+      "url": "https://github.com/ByEUDay/TriForge-Drivers/releases/download/j813-v0.1.0/TriForge-J813-WiFi-arm64.zip",
+      "sha256": "eaf2eeb73b42474d90162a5f93c173874e8bfaa917d33a620eb1ddcb80970c48",
+      "bytes": 53928,
+      "inf": "WiFi/driver/j813wlan.inf",
+      "version": "0.2.3.11",
+      "hardware_ids": [
+        "PCI\\VEN_106B&DEV_1902&SUBSYS_4E16106B"
+      ],
+      "requirements": "N1 WiFiCx. Requires matching shared mailbox boot runtime and locally provisioned firmware.",
+      "optional": false,
+      "certificates": {
+        "WiFi/test-root.cer": "ee2d63c807c140b00a6bf6363c8d662497b285c064ba1ef44aff42c29d414f03"
+      }
+    },
+    "GPU": {
+      "asset": "TriForge-J813-GPU-arm64.zip",
+      "url": "https://github.com/ByEUDay/TriForge-Drivers/releases/download/j813-v0.1.0/TriForge-J813-GPU-arm64.zip",
+      "sha256": "ef57e46de3ed7fd8acc46116b6a6e33770999115a3be29a45d423aca13108b78",
+      "bytes": 14042410,
+      "inf": "GPU/driver/AppleAgxWddm.inf",
+      "version": "0.1.889.0",
+      "hardware_ids": [
+        "ACPI\\AURA8171"
+      ],
+      "requirements": "Requires J813 unified display + DCP handoff. Keep a basic-display recovery path.",
+      "optional": false,
+      "certificates": {
+        "GPU/legacy-umd.cer": "3f5611c0f3a6fcef4ff9f67588305708ce83b5f57a7497b40136eeaec5cb9cac",
+        "GPU/test-root.cer": "dca35fb3a58a95e432ae57b11e9f485fc4e97e348f97a26c3ea1c3a11fec1382"
+      }
+    },
+    "Audio": {
+      "asset": "TriForge-J813-Audio-arm64.zip",
+      "url": "https://github.com/ByEUDay/TriForge-Drivers/releases/download/j813-v0.1.0/TriForge-J813-Audio-arm64.zip",
+      "sha256": "eca4519dae5199642169b676e5f8ddb19c45f0a336b260e88f12052a5a00a692",
+      "bytes": 1971881,
+      "inf": "Audio/driver/AppleAopAudio.inf",
+      "version": "0.1.351.886",
+      "hardware_ids": [
+        "ACPI\\AURA8157"
+      ],
+      "requirements": "Requires J813 audio boot handoff, local tuning/AID42, manifest, APO and SpeakerGuard. Skip if any prerequisite is unavailable.",
+      "optional": false,
+      "certificates": {
+        "Audio/test-root.cer": "dca35fb3a58a95e432ae57b11e9f485fc4e97e348f97a26c3ea1c3a11fec1382"
+      }
+    },
+    "N1Control": {
+      "asset": "TriForge-J813-N1Control-arm64.zip",
+      "url": "https://github.com/ByEUDay/TriForge-Drivers/releases/download/j813-v0.1.0/TriForge-J813-N1Control-arm64.zip",
+      "sha256": "0c86e4e34aa6f59e87280f453d3e4f384bcecba1e067f63f7ef2b9286aaa6352",
+      "bytes": 17878,
+      "inf": "N1Control/driver/j813n1.inf",
+      "version": "0.1.2.0",
+      "hardware_ids": [
+        "PCI\\VEN_106B&DEV_1900",
+        "PCI\\VEN_106B&DEV_1901"
+      ],
+      "requirements": "Optional PCI control probe. Leave an existing working binding intact. Not a network adapter.",
+      "optional": true,
+      "certificates": {
+        "N1Control/test-root.cer": "3f5611c0f3a6fcef4ff9f67588305708ce83b5f57a7497b40136eeaec5cb9cac"
+      }
+    }
+  },
+  "source_only": [
+    "ANS"
+  ],
+  "bundle": {
+    "asset": "TriForge-J813-Drivers-arm64.zip",
+    "url": "https://github.com/ByEUDay/TriForge-Drivers/releases/download/j813-v0.1.0/TriForge-J813-Drivers-arm64.zip",
+    "sha256": "af419aec6ccdc285dc0df0b7735092564b622a5cd35960adc77a73f8f93ab869",
+    "bytes": 16122872
+  }
+}
